@@ -1,4 +1,3 @@
 fn main() {
-    #[cfg(feature = "tauri-app")]
-    tauri_build::build();
+    tauri_build::build()
 }

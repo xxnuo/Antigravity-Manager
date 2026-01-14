@@ -1,8 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { request as invoke } from '../utils/request';
-
+import { invoke } from '@tauri-apps/api/core';
 import {
     Power,
     Copy,

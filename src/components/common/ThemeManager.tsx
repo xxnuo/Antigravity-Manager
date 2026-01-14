@@ -1,8 +1,7 @@
 
 import { useEffect } from 'react';
 import { useConfigStore } from '../../stores/useConfigStore';
-import { getCurrentWindow } from '../../utils/tauriCompat';
-
+import { getCurrentWindow } from '@tauri-apps/api/window';
 
 export default function ThemeManager() {
     const { config, loadConfig } = useConfigStore();
@@ -13,8 +12,7 @@ export default function ThemeManager() {
             await loadConfig();
             // Show window after a short delay to ensure React has painted
             setTimeout(async () => {
-                const win = await getCurrentWindow();
-                await win.show();
+                await getCurrentWindow().show();
             }, 100);
         };
         init();
@@ -31,8 +29,7 @@ export default function ThemeManager() {
             // Set Tauri window background color
             try {
                 const bgColor = isDark ? '#1d232a' : '#FAFBFC';
-                const win = await getCurrentWindow();
-                await win.setBackgroundColor(bgColor);
+                await getCurrentWindow().setBackgroundColor(bgColor);
             } catch (e) {
                 console.error('Failed to set window background color:', e);
             }
